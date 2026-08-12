@@ -1,0 +1,104 @@
+/* 
+  Vision Product UI Library
+  Ultra-Premium CSS variables, glassmorphism tokens, and shared utilities 
+*/
+
+:root {
+  --vision-color-primary: #000000;
+  --vision-color-text: #111827;
+  --vision-color-text-light: #6b7280;
+  --vision-color-bg: #ffffff;
+  --vision-color-bg-subtle: #f3f4f6;
+  --vision-color-border: #e5e7eb;
+  --vision-color-success: #10b981;
+  --vision-color-warning: #f59e0b;
+  --vision-color-danger: #ef4444;
+  
+  --vision-radius-sm: 8px;
+  --vision-radius-md: 16px;
+  --vision-radius-lg: 24px;
+  --vision-radius-xl: 32px;
+  --vision-radius-full: 9999px;
+  
+  --vision-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.02);
+  --vision-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --vision-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04);
+  --vision-shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+  
+  --vision-transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vision-block {
+  margin-bottom: 24px;
+  font-family: inherit;
+  color: var(--vision-color-text);
+  box-sizing: border-box;
+}
+
+/* Premium Glassmorphism & Mesh Glow */
+.vision-glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--vision-shadow-glass), inset 0 1px 0 rgba(255,255,255,1);
+  position: relative;
+  transition: var(--vision-transition);
+}
+
+.vision-glass:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--vision-shadow-lg), inset 0 1px 0 rgba(255,255,255,1);
+}
+
+/* Mesh Gradient Underlay (Optional element background effect) */
+.vision-glass::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.03) 0%, transparent 40%),
+              radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.03) 0%, transparent 40%);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.vision-glass:hover::before {
+  opacity: 1;
+}
+
+/* Animations */
+@keyframes visionPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--vision-color-primary-rgb, 0,0,0), 0.2); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(var(--vision-color-primary-rgb, 0,0,0), 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--vision-color-primary-rgb, 0,0,0), 0); }
+}
+
+.vision-animate-pulse {
+  animation: visionPulse 2s infinite;
+}
+
+/* Utilities */
+.vision-flex { display: flex; }
+.vision-items-center { align-items: center; }
+.vision-justify-center { justify-content: center; }
+.vision-justify-between { justify-content: space-between; }
+.vision-gap-2 { gap: 8px; }
+.vision-gap-3 { gap: 12px; }
+.vision-gap-4 { gap: 16px; }
+.vision-text-sm { font-size: 14px; }
+.vision-text-xs { font-size: 12px; }
+.vision-font-medium { font-weight: 500; }
+.vision-font-semibold { font-weight: 600; }
+.vision-font-bold { font-weight: 700; }
+.vision-text-center { text-align: center; }
+.vision-rounded-md { border-radius: var(--vision-radius-md); }
+.vision-rounded-lg { border-radius: var(--vision-radius-lg); }
+.vision-rounded-full { border-radius: var(--vision-radius-full); }
+.vision-border { border: 1px solid var(--vision-color-border); }
+.vision-bg-gray { background-color: var(--vision-color-bg-subtle); }
+.vision-p-4 { padding: 16px; }
+.vision-p-6 { padding: 24px; }

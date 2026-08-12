@@ -1,0 +1,156 @@
+{{ 'vision-ui.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .vision-compare-{{ block.id }} {
+    padding: 24px;
+    background-color: {{ block.settings.bg_color }};
+    border-radius: var(--vision-radius-xl);
+    overflow: hidden;
+  }
+  .vision-compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+  }
+  .vision-compare-table th, .vision-compare-table td {
+    padding: 16px;
+    text-align: center;
+    border-bottom: 1px solid var(--vision-color-border);
+  }
+  .vision-compare-table th:first-child, .vision-compare-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+  }
+  .vision-compare-table tr:last-child td {
+    border-bottom: none;
+  }
+  .vision-compare-brand {
+    background-color: {{ block.settings.brand_color }};
+    color: white;
+    border-radius: var(--vision-radius-md) var(--vision-radius-md) 0 0;
+    font-weight: 800;
+  }
+  .vision-compare-brand-col {
+    background-color: rgba(var(--vision-color-success-rgb, 16, 185, 129), 0.05);
+  }
+  .vision-compare-icon-check {
+    color: {{ block.settings.brand_color }};
+    width: 24px;
+    height: 24px;
+    margin: 0 auto;
+  }
+  .vision-compare-icon-cross {
+    color: var(--vision-color-text-light);
+    width: 24px;
+    height: 24px;
+    margin: 0 auto;
+    opacity: 0.5;
+  }
+{%- endstyle -%}
+
+<div class="vision-block" {{ block.shopify_attributes }}>
+  <div class="vision-compare-{{ block.id }} vision-glass">
+    {% if block.settings.title != blank %}
+      <h3 class="vision-text-center vision-font-bold vision-text-lg">{{ block.settings.title }}</h3>
+    {% endif %}
+    
+    <div style="overflow-x: auto;">
+      <table class="vision-compare-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="vision-compare-brand">{{ block.settings.our_brand }}</th>
+            <th style="color: var(--vision-color-text-light);">{{ block.settings.competitor }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ block.settings.feature_1 }}</td>
+            <td class="vision-compare-brand-col">
+              <svg class="vision-compare-icon-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" /></svg>
+            </td>
+            <td>
+              <svg class="vision-compare-icon-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>
+            </td>
+          </tr>
+          <tr>
+            <td>{{ block.settings.feature_2 }}</td>
+            <td class="vision-compare-brand-col">
+              <svg class="vision-compare-icon-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" /></svg>
+            </td>
+            <td>
+              <svg class="vision-compare-icon-cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>
+            </td>
+          </tr>
+          <tr>
+            <td>{{ block.settings.feature_3 }}</td>
+            <td class="vision-compare-brand-col" style="border-radius: 0 0 var(--vision-radius-md) 0;">
+              <svg class="vision-compare-icon-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" /></svg>
+            </td>
+            <td>
+              <svg class="vision-compare-icon-check" style="color: var(--vision-color-text-light);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" /></svg>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_comparison.name",
+  "target": "section",
+  "stylesheet": "vision-ui.css",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blocks.product_comparison.settings.title",
+      "default": "t:blocks.product_comparison.settings.title_default"
+    },
+    {
+      "type": "text",
+      "id": "our_brand",
+      "label": "t:blocks.product_comparison.settings.our_brand",
+      "default": "Vision UI"
+    },
+    {
+      "type": "text",
+      "id": "competitor",
+      "label": "t:blocks.product_comparison.settings.competitor",
+      "default": "Others"
+    },
+    {
+      "type": "text",
+      "id": "feature_1",
+      "label": "t:blocks.product_comparison.settings.feature_1",
+      "default": "Premium Quality"
+    },
+    {
+      "type": "text",
+      "id": "feature_2",
+      "label": "t:blocks.product_comparison.settings.feature_2",
+      "default": "Lifetime Support"
+    },
+    {
+      "type": "text",
+      "id": "feature_3",
+      "label": "t:blocks.product_comparison.settings.feature_3",
+      "default": "Affordable Price"
+    },
+    {
+      "type": "color",
+      "id": "brand_color",
+      "label": "t:blocks.product_comparison.settings.brand_color",
+      "default": "#10b981"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:blocks.product_comparison.settings.bg_color",
+      "default": "#ffffff"
+    }
+  ]
+}
+{% endschema %}

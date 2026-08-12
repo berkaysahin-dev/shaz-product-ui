@@ -1,0 +1,16 @@
+{
+  "name": "vision-product-ui-library",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "shopify app dev",
+    "deploy": "shopify app deploy",
+    "info": "shopify app info",
+    "env": "shopify app env",
+    "shopify": "shopify"
+  },
+  "devDependencies": {
+    "@shopify/app": "latest",
+    "@shopify/cli": "latest"
+  }
+}
