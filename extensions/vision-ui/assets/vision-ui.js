@@ -1,5 +1,5 @@
 /*
-  Vision Product UI Library
+  Vision Product UI
   Core Javascript for interactive components
 */
 

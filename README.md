@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>Vision Product UI Library</h1>
+  <h1>Vision Product UI</h1>
   <p><strong>A premium, no-code Shopify Theme App Extension for high-converting product pages.</strong></p>
   <p>
     <img src="https://img.shields.io/badge/Shopify-OS%202.0-95BF47?style=for-the-badge&logo=shopify&logoColor=white" alt="Shopify OS 2.0" />
@@ -37,7 +37,7 @@ It is not a clunky page builder. It is a lightweight, ultra-premium library of b
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/berkaysahin-dev/vision-product-ui-library.git
+   git clone https://github.com/berkaysahin-dev/vision-product-ui.git
    ```
 2. **Install Shopify CLI dependencies:**
    ```bash
