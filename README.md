@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="extensions/vision-ui/assets/shaz_vision_logo.jpg" alt="Shaz Vision Logo" width="120" style="border-radius: 24px; margin-bottom: 16px;" />
   <h1>Vision Product UI Library v2.0</h1>
   <p><strong>A high-converting, ultra-premium Shopify Theme App Extension & Embedded Admin Dashboard suite.</strong></p>
   <p>
