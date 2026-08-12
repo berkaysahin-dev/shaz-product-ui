@@ -1,0 +1,173 @@
+{{ 'vision-ui.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .vision-footer-{{ block.id }} {
+    padding: 60px 40px;
+    background: {{ block.settings.bg_color }};
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-radius: var(--vision-radius-xl) var(--vision-radius-xl) 0 0;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .vision-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .vision-footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .vision-footer-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: {{ block.settings.title_color }};
+    margin-bottom: 8px;
+  }
+  .vision-footer-link {
+    color: {{ block.settings.text_color }};
+    text-decoration: none;
+    font-size: 15px;
+    opacity: 0.7;
+    transition: var(--vision-transition);
+    position: relative;
+    width: fit-content;
+  }
+  .vision-footer-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; width: 0%; height: 1px;
+    background: {{ block.settings.title_color }};
+    transition: width 0.3s ease;
+  }
+  .vision-footer-link:hover {
+    opacity: 1;
+    transform: translateX(5px);
+  }
+  .vision-footer-link:hover::after {
+    width: 100%;
+  }
+  .vision-footer-bottom {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Shaz Vision Signature */
+  .vision-signature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .vision-signature-glow {
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    transition: all 0.3s ease;
+  }
+  .vision-signature:hover {
+    color: rgba(255,255,255,0.9);
+  }
+  .vision-signature:hover .vision-signature-glow {
+    text-shadow: 0 0 20px rgba(255,255,255,1), 0 0 30px rgba(255,255,255,0.8);
+  }
+{%- endstyle -%}
+
+<div class="vision-block" style="margin:0;" {{ block.shopify_attributes }}>
+  <footer class="vision-footer-{{ block.id }} vision-glass">
+    <div class="vision-footer-grid">
+      <div class="vision-footer-col vision-fade-up">
+        <div class="vision-footer-title">{{ block.settings.col_1_title }}</div>
+        <a href="#" class="vision-footer-link">About Us</a>
+        <a href="#" class="vision-footer-link">Our Story</a>
+        <a href="#" class="vision-footer-link">Careers</a>
+      </div>
+      <div class="vision-footer-col vision-fade-up" style="animation-delay: 0.1s;">
+        <div class="vision-footer-title">{{ block.settings.col_2_title }}</div>
+        <a href="#" class="vision-footer-link">Shipping Policy</a>
+        <a href="#" class="vision-footer-link">Returns & Exchanges</a>
+        <a href="#" class="vision-footer-link">FAQ</a>
+      </div>
+      <div class="vision-footer-col vision-fade-up" style="animation-delay: 0.2s;">
+        <div class="vision-footer-title">{{ block.settings.col_3_title }}</div>
+        <a href="#" class="vision-footer-link">Instagram</a>
+        <a href="#" class="vision-footer-link">Twitter</a>
+        <a href="#" class="vision-footer-link">TikTok</a>
+      </div>
+    </div>
+    
+    <div class="vision-footer-bottom vision-fade-up" style="animation-delay: 0.3s;">
+      <div style="color: {{ block.settings.text_color }}; opacity: 0.7; font-size: 14px;">
+        &copy; {{ 'now' | date: "%Y" }} Your Store Name. All rights reserved.
+      </div>
+      
+      <a href="https://github.com/berkaysahin-dev/vision-product-ui" target="_blank" class="vision-signature">
+        Designed by <span class="vision-signature-glow">Shaz Vision</span>
+      </a>
+    </div>
+  </footer>
+</div>
+
+{% schema %}
+{
+  "name": "Premium Animated Footer",
+  "target": "section",
+  "stylesheet": "vision-ui.css",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "text",
+      "id": "col_1_title",
+      "label": "Column 1 Title",
+      "default": "Brand"
+    },
+    {
+      "type": "text",
+      "id": "col_2_title",
+      "label": "Column 2 Title",
+      "default": "Support"
+    },
+    {
+      "type": "text",
+      "id": "col_3_title",
+      "label": "Column 3 Title",
+      "default": "Social"
+    }
+  ]
+}
+{% endschema %}
