@@ -1,6 +1,6 @@
 {
   "name": "vision-product-ui",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "shopify app dev",
@@ -8,6 +8,9 @@
     "info": "shopify app info",
     "env": "shopify app env",
     "shopify": "shopify"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
   },
   "devDependencies": {
     "@shopify/app": "latest",

@@ -137,6 +137,27 @@
         "brand_color": "Marka Vurgu Rengi",
         "bg_color": "Tablo Arka Planı"
       }
+    },
+    "app_embed": {
+      "name": "Vision Global Uygulama Ayarları",
+      "settings": {
+        "primary_color": "Ana Vurgu Rengi",
+        "enable_sticky_buy": "Yapışkan Satın Al Barını Etkinleştir",
+        "enable_sales_toast": "Satış Bildirim Pop-up'ını Aç",
+        "enable_whatsapp": "WhatsApp Butonunu Göster"
+      }
+    },
+    "size_chart_modal": {
+      "name": "Beden Tablosu Modalı"
+    },
+    "live_viewers": {
+      "name": "Canlı Ziyaretçi Sayacı"
+    },
+    "exit_intent_popup": {
+      "name": "Sepetten Kaçış Engelleme Modalı"
+    },
+    "frequently_bought_together": {
+      "name": "Birlikte Sık Alınan Ürünler"
     }
   }
 }

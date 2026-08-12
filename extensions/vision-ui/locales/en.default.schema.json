@@ -137,6 +137,27 @@
         "brand_color": "Brand Highlight Color",
         "bg_color": "Table Background"
       }
+    },
+    "app_embed": {
+      "name": "Vision Global App Settings",
+      "settings": {
+        "primary_color": "Primary Accent Color",
+        "enable_sticky_buy": "Enable Sticky Buy Bar",
+        "enable_sales_toast": "Enable Sales Notification Toast",
+        "enable_whatsapp": "Enable WhatsApp Button"
+      }
+    },
+    "size_chart_modal": {
+      "name": "Size Chart Modal"
+    },
+    "live_viewers": {
+      "name": "Live Viewers Counter"
+    },
+    "exit_intent_popup": {
+      "name": "Exit-Intent Discount Popup"
+    },
+    "frequently_bought_together": {
+      "name": "Frequently Bought Together"
     }
   }
 }
