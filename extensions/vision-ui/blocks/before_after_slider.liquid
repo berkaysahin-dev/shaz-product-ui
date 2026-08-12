@@ -1,13 +1,12 @@
 {{ 'vision-ui.css' | asset_url | stylesheet_tag }}
-
 <script src="{{ 'vision-ui.js' | asset_url }}" defer="defer"></script>
 
 {%- style -%}
   .vision-ba-container-{{ block.id }} {
     position: relative;
     width: 100%;
-    height: {{ block.settings.height }}px;
-    border-radius: {{ block.settings.border_radius }}px;
+    height: {{ block.settings.height | default: 400 }}px;
+    border-radius: {{ block.settings.border_radius | default: 16 }}px;
     overflow: hidden;
     margin-bottom: 24px;
     box-shadow: var(--vision-shadow-md);
@@ -20,9 +19,7 @@
     height: 100%;
     object-fit: cover;
   }
-  .vision-ba-after {
-    z-index: 1;
-  }
+  .vision-ba-after { z-index: 1; }
   .vision-ba-before {
     z-index: 2;
     clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
@@ -33,7 +30,7 @@
     left: 50%;
     width: 4px;
     height: 100%;
-    background: {{ block.settings.slider_color }};
+    background: {{ block.settings.slider_color | default: '#ffffff' }};
     z-index: 3;
     transform: translateX(-50%);
     cursor: ew-resize;
@@ -44,28 +41,28 @@
     left: 50%;
     width: 36px;
     height: 36px;
-    background: {{ block.settings.slider_color }};
+    background: {{ block.settings.slider_color | default: '#ffffff' }};
     border-radius: 50%;
     transform: translate(-50%, -50%);
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: var(--vision-shadow-lg);
-    color: white;
+    color: #0f172a;
   }
   .vision-ba-label {
     position: absolute;
     bottom: 16px;
-    padding: 6px 12px;
+    padding: 6px 14px;
     border-radius: var(--vision-radius-sm);
     color: #fff;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
     z-index: 4;
-    background: rgba(0,0,0,0.5);
-    backdrop-filter: blur(4px);
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(6px);
     pointer-events: none;
   }
   .vision-ba-label-before { left: 16px; }
@@ -77,13 +74,13 @@
     {% if block.settings.image_after != blank %}
       {{ block.settings.image_after | image_url: width: 800 | image_tag: class: 'vision-ba-img vision-ba-after' }}
     {% else %}
-      <div class="vision-ba-img vision-ba-after" style="background: #e2e8f0; display:flex; align-items:center; justify-content:center;">After Image</div>
+      <div class="vision-ba-img vision-ba-after" style="background: #e2e8f0; display:flex; align-items:center; justify-content:center; color:#64748b; font-weight:600;">Sonraki Görsel</div>
     {% endif %}
 
     {% if block.settings.image_before != blank %}
       {{ block.settings.image_before | image_url: width: 800 | image_tag: class: 'vision-ba-img vision-ba-before', id: 'vision-before-' | append: block.id }}
     {% else %}
-      <div class="vision-ba-img vision-ba-before" id="vision-before-{{ block.id }}" style="background: #94a3b8; display:flex; align-items:center; justify-content:center; color:#fff;">Before Image</div>
+      <div class="vision-ba-img vision-ba-before" id="vision-before-{{ block.id }}" style="background: #94a3b8; display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:600;">Önceki Görsel</div>
     {% endif %}
 
     <div class="vision-ba-slider" id="vision-slider-{{ block.id }}">
@@ -133,36 +130,36 @@
 
 {% schema %}
 {
-  "name": "t:blocks.before_after.name",
+  "name": "Öncesi / Sonrası Kaydırıcı",
   "target": "section",
   "stylesheet": "vision-ui.css",
   "settings": [
     {
       "type": "image_picker",
       "id": "image_before",
-      "label": "t:blocks.before_after.settings.image_before"
+      "label": "Önceki Görsel (Before)"
     },
     {
       "type": "image_picker",
       "id": "image_after",
-      "label": "t:blocks.before_after.settings.image_after"
+      "label": "Sonraki Görsel (After)"
     },
     {
       "type": "text",
       "id": "label_before",
-      "label": "t:blocks.before_after.settings.label_before",
-      "default": "Before"
+      "label": "Öncesi Etiketi",
+      "default": "Öncesi"
     },
     {
       "type": "text",
       "id": "label_after",
-      "label": "t:blocks.before_after.settings.label_after",
-      "default": "After"
+      "label": "Sonrası Etiketi",
+      "default": "Sonrası"
     },
     {
       "type": "color",
       "id": "slider_color",
-      "label": "t:blocks.before_after.settings.slider_color",
+      "label": "Kaydırıcı Rengi",
       "default": "#ffffff"
     },
     {
@@ -172,7 +169,7 @@
       "max": 32,
       "step": 4,
       "unit": "px",
-      "label": "t:blocks.before_after.settings.border_radius",
+      "label": "Kenar Yuvarlatma",
       "default": 16
     },
     {
@@ -182,7 +179,7 @@
       "max": 600,
       "step": 50,
       "unit": "px",
-      "label": "t:blocks.before_after.settings.height",
+      "label": "Kutu Yüksekliği (px)",
       "default": 400
     }
   ]

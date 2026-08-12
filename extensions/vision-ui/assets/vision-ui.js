@@ -1,15 +1,14 @@
 /**
- * Vision Product UI Engine - Core Framework v2.0
- * Ultra-fast Vanilla JS framework for Shopify Theme Extension interactions.
+ * Vision Product UI Engine - Core Framework v2.1 (Ultra Premium 3D Edition)
+ * Ultra-fast Vanilla JS framework for Shopify Theme Extension interactions & 3D micro-animations.
  */
 
 window.VisionUI = window.VisionUI || (function() {
   'use strict';
 
-  // Internal state
   const STORAGE_KEY_EXIT = 'vision_exit_intent_dismissed';
 
-  // Confetti generator for celebratory user feedback
+  // Confetti particle generator
   function fireConfetti() {
     const container = document.createElement('div');
     container.style.position = 'fixed';
@@ -49,7 +48,7 @@ window.VisionUI = window.VisionUI || (function() {
   }
 
   // Toast Notification Helper
-  function showToast(message, type = 'success') {
+  function showToast(message) {
     let toast = document.getElementById('vision-ui-toast');
     if (!toast) {
       toast = document.createElement('div');
@@ -81,20 +80,40 @@ window.VisionUI = window.VisionUI || (function() {
     }, 3200);
   }
 
+  // Interactive 3D Card Tilt Engine
+  function init3DTilt() {
+    document.querySelectorAll('.vision-3d-card').forEach(card => {
+      card.addEventListener('mousemove', function(e) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', function() {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', init3DTilt);
+
   return {
-    // Confetti
     fireConfetti: fireConfetti,
     showToast: showToast,
+    init3DTilt: init3DTilt,
 
-    // Exit Intent Engine
     initExitIntent: function(id, options) {
       const modal = document.getElementById('vision-exit-modal-' + id);
       if (!modal) return;
 
-      // Check if user dismissed exit modal in last 24h
       const lastDismissed = localStorage.getItem(STORAGE_KEY_EXIT);
       if (lastDismissed && (Date.now() - parseInt(lastDismissed, 10)) < 86400000) {
-        return; // Suppress popup if shown recently
+        return;
       }
 
       let triggered = false;
@@ -106,28 +125,20 @@ window.VisionUI = window.VisionUI || (function() {
         startTimer(id);
       }
 
-      // Desktop Exit Intent: Mouse leaves top viewport edge
       document.addEventListener('mouseleave', function(e) {
-        if (e.clientY <= 5) {
-          triggerModal();
-        }
+        if (e.clientY <= 5) triggerModal();
       });
 
-      // Mobile Exit Intent: Inactivity or fast scroll up
       let lastY = window.scrollY;
       window.addEventListener('scroll', function() {
-        if (window.scrollY < lastY - 120 && window.scrollY < 200) {
-          triggerModal();
-        }
+        if (window.scrollY < lastY - 120 && window.scrollY < 200) triggerModal();
         lastY = window.scrollY;
       }, { passive: true });
     },
 
     closeExitModal: function(id) {
       const modal = document.getElementById('vision-exit-modal-' + id);
-      if (modal) {
-        modal.classList.remove('active');
-      }
+      if (modal) modal.classList.remove('active');
       localStorage.setItem(STORAGE_KEY_EXIT, Date.now().toString());
     },
 
@@ -154,13 +165,12 @@ window.VisionUI = window.VisionUI || (function() {
         }, 2500);
       }
       fireConfetti();
-      showToast('🎉 Kupon Kodu Kopyalandı! Kasa Adımında Yapıştırabilirsiniz.');
+      showToast('Kupon Kodu Kopyalandı! Kasa Adımında Yapıştırabilirsiniz.');
     },
 
-    // Shopify AJAX Cart Integration
     addBundleToCart: function(v1, v2, btn) {
       if (!v1) {
-        showToast('⚠️ Lütfen ürün varyantını seçin.', 'error');
+        showToast('Lütfen ürün varyantını seçin.');
         return;
       }
 
@@ -171,7 +181,7 @@ window.VisionUI = window.VisionUI || (function() {
 
       if (btn) {
         btn.disabled = true;
-        btn.innerText = 'Eklendi... ⏳';
+        btn.innerText = 'Eklendi...';
       }
 
       fetch('/cart/add.js', {
@@ -180,22 +190,21 @@ window.VisionUI = window.VisionUI || (function() {
         body: JSON.stringify({ items: items })
       })
       .then(res => res.json())
-      .then(data => {
+      .then(() => {
         fireConfetti();
-        showToast('🛒 Ürün Paketi Sepetinize Başarıyla Eklendi!');
+        showToast('Ürün Paketi Sepetinize Başarıyla Eklendi!');
         if (btn) {
           btn.disabled = false;
           btn.innerText = '✓ Sepete Eklendi!';
           setTimeout(() => {
-            btn.innerText = '🛒 Paketi Sepete Ekle';
+            btn.innerText = 'Paketi Sepete Ekle';
           }, 3000);
         }
-        // Dispatch cart updated event for Shopify themes
         document.dispatchEvent(new CustomEvent('cart:updated'));
       })
       .catch(err => {
         console.error('VisionUI Cart Error:', err);
-        showToast('⚠️ Sepete eklenirken bir sorun oluştu.');
+        showToast('Sepete eklenirken bir sorun oluştu.');
         if (btn) btn.disabled = false;
       });
     }
@@ -204,7 +213,7 @@ window.VisionUI = window.VisionUI || (function() {
   function startTimer(id) {
     const el = document.getElementById('vision-exit-countdown-' + id);
     if (!el) return;
-    let seconds = 599; // 9 min 59 sec
+    let seconds = 599;
     const interval = setInterval(function() {
       if (seconds <= 0) {
         clearInterval(interval);

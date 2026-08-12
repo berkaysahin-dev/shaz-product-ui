@@ -98,4 +98,4 @@ Vision UI is a beautifully engineered **Shopify Theme App Extension** designed t
 
 ## 📄 License & Attribution
 
-Designed and developed with precision by **Shaz Vision**.
+Designed and developed with precision by [Shaz Vision](https://shazvision.com).

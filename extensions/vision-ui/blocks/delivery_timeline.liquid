@@ -2,12 +2,12 @@
 
 {%- style -%}
   .vision-timeline-{{ block.id }} {
-    padding: {{ block.settings.padding }}px 0;
+    padding: {{ block.settings.padding | default: 16 }}px 0;
     position: relative;
   }
   .vision-timeline-bar-bg {
     position: absolute;
-    top: {{ block.settings.padding | plus: 20 }}px;
+    top: {{ block.settings.padding | default: 16 | plus: 20 }}px;
     left: 20px;
     right: 20px;
     height: 4px;
@@ -17,11 +17,11 @@
   }
   .vision-timeline-bar-fill {
     position: absolute;
-    top: {{ block.settings.padding | plus: 20 }}px;
+    top: {{ block.settings.padding | default: 16 | plus: 20 }}px;
     left: 20px;
-    width: {{ block.settings.progress }}%;
+    width: {{ block.settings.progress | default: 50 }}%;
     height: 4px;
-    background-color: {{ block.settings.active_color }};
+    background-color: {{ block.settings.active_color | default: '#6366f1' }};
     z-index: 2;
     border-radius: 2px;
     transition: width 1s ease-out;
@@ -52,8 +52,8 @@
     transition: all 0.3s ease;
   }
   .vision-timeline-dot.active {
-    border-color: {{ block.settings.active_color }};
-    background-color: {{ block.settings.active_color }};
+    border-color: {{ block.settings.active_color | default: '#6366f1' }};
+    background-color: {{ block.settings.active_color | default: '#6366f1' }};
     color: white;
   }
   .vision-timeline-dot.active svg {
@@ -61,13 +61,13 @@
     height: 14px;
   }
   .vision-timeline-title {
-    font-size: {{ block.settings.text_size }}px;
+    font-size: {{ block.settings.text_size | default: 14 }}px;
     font-weight: 600;
-    color: {{ block.settings.text_color }};
+    color: {{ block.settings.text_color | default: '#0f172a' }};
   }
   .vision-timeline-date {
-    font-size: {{ block.settings.text_size | minus: 2 }}px;
-    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.text_size | default: 14 | minus: 2 }}px;
+    color: {{ block.settings.text_color | default: '#0f172a' }};
     opacity: 0.7;
   }
 {%- endstyle -%}
@@ -75,7 +75,7 @@
 <div class="vision-block" {{ block.shopify_attributes }}>
   <div class="vision-timeline-{{ block.id }}">
     {% if block.settings.title != blank %}
-      <p class="vision-text-sm vision-font-bold" style="margin-bottom: 24px; color: {{ block.settings.text_color }};">{{ block.settings.title }}</p>
+      <p class="vision-text-sm vision-font-bold" style="margin-bottom: 24px; color: {{ block.settings.text_color | default: '#0f172a' }};">{{ block.settings.title }}</p>
     {% endif %}
     
     <div style="position: relative;">
@@ -87,8 +87,8 @@
           <div class="vision-timeline-dot active">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
           </div>
-          <span class="vision-timeline-title">Ordered</span>
-          <span class="vision-timeline-date">Today</span>
+          <span class="vision-timeline-title">{{ block.settings.label_ordered | default: 'Sipariş Alındı' }}</span>
+          <span class="vision-timeline-date">{{ block.settings.today_text | default: 'Bugün' }}</span>
         </div>
         
         <div class="vision-timeline-step">
@@ -97,8 +97,8 @@
                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
             {% endif %}
           </div>
-          <span class="vision-timeline-title">Shipped</span>
-          <span class="vision-timeline-date">{{ block.settings.shipped_date }}</span>
+          <span class="vision-timeline-title">{{ block.settings.label_shipped | default: 'Kargoya Verildi' }}</span>
+          <span class="vision-timeline-date">{{ block.settings.shipped_date | default: '1-2 gün içinde' }}</span>
         </div>
         
         <div class="vision-timeline-step">
@@ -107,8 +107,8 @@
                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
             {% endif %}
           </div>
-          <span class="vision-timeline-title">Delivered</span>
-          <span class="vision-timeline-date">{{ block.settings.delivered_date }}</span>
+          <span class="vision-timeline-title">{{ block.settings.label_delivered | default: 'Teslim Edildi' }}</span>
+          <span class="vision-timeline-date">{{ block.settings.delivered_date | default: '3-5 gün içinde' }}</span>
         </div>
       </div>
     </div>
@@ -117,15 +117,15 @@
 
 {% schema %}
 {
-  "name": "Delivery Timeline",
+  "name": "Teslimat Süreci",
   "target": "section",
   "stylesheet": "vision-ui.css",
   "settings": [
     {
       "type": "text",
       "id": "title",
-      "label": "Heading",
-      "default": "Expected Delivery"
+      "label": "Başlık",
+      "default": "Beklenen Teslimat Süreci"
     },
     {
       "type": "range",
@@ -134,37 +134,56 @@
       "max": 100,
       "step": 10,
       "unit": "%",
-      "label": "Timeline Progress",
-      "default": 50,
-      "info": "0 = Ordered, 50 = Shipped, 100 = Delivered"
+      "label": "İlerleme Çubuğu",
+      "default": 50
+    },
+    {
+      "type": "text",
+      "id": "label_ordered",
+      "label": "1. Aşama Metni",
+      "default": "Sipariş Alındı"
+    },
+    {
+      "type": "text",
+      "id": "today_text",
+      "label": "1. Aşama Alt Metni",
+      "default": "Bugün"
+    },
+    {
+      "type": "text",
+      "id": "label_shipped",
+      "label": "2. Aşama Metni",
+      "default": "Kargoya Verildi"
     },
     {
       "type": "text",
       "id": "shipped_date",
-      "label": "Shipped Text",
-      "default": "In 1-2 days"
+      "label": "2. Aşama Alt Metni",
+      "default": "1-2 gün içinde"
+    },
+    {
+      "type": "text",
+      "id": "label_delivered",
+      "label": "3. Aşama Metni",
+      "default": "Teslim Edildi"
     },
     {
       "type": "text",
       "id": "delivered_date",
-      "label": "Delivered Text",
-      "default": "In 3-5 days"
-    },
-    {
-      "type": "header",
-      "content": "Styling"
+      "label": "3. Aşama Alt Metni",
+      "default": "3-5 gün içinde"
     },
     {
       "type": "color",
       "id": "active_color",
-      "label": "Active Color",
-      "default": "#10b981"
+      "label": "Aktif Renk",
+      "default": "#6366f1"
     },
     {
       "type": "color",
       "id": "text_color",
-      "label": "Text Color",
-      "default": "#333333"
+      "label": "Yazı Rengi",
+      "default": "#0f172a"
     },
     {
       "type": "range",
@@ -173,7 +192,7 @@
       "max": 18,
       "step": 1,
       "unit": "px",
-      "label": "Text Size",
+      "label": "Yazı Boyutu",
       "default": 14
     },
     {
@@ -183,7 +202,7 @@
       "max": 40,
       "step": 4,
       "unit": "px",
-      "label": "Vertical Padding",
+      "label": "Dikey Boşluk",
       "default": 16
     }
   ]
