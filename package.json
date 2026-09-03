@@ -10,7 +10,7 @@
     "shopify": "shopify"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^5.2.1"
   },
   "devDependencies": {
     "@shopify/cli": "^3.74.0"
