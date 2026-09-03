@@ -11,27 +11,27 @@
 
 <br/>
 
-## 🌟 What is Vision UI?
+## What is Vision UI?
 
 Vision UI is a beautifully engineered **Shopify Theme App Extension** designed to skyrocket conversion rates on Shopify Online Store 2.0 themes. It adds 19 high-converting, interactive storefront UI components, exit-intent discount popups, sticky buy bars, bundle cross-sells, and social proof notifications without requiring merchants to write code or install heavy third-party page builders.
 
 ---
 
-## 🔥 Key Features
+## Key Features
 
-- **🎨 Shopify Theme Customizer Integration (Right Inspector Panel):** Full support for Shopify's right-hand settings inspector sidebar. Configure primary accent colors, border radii, sticky bars, and exit intent popups directly inside Shopify's Theme Editor.
-- **⚡ Exit-Intent Discount Popup Engine:** Detects when desktop buyers move their cursor toward the viewport top edge or when mobile buyers scroll fast, presenting a high-converting coupon modal with countdown timers, single-click copy, and celebratory confetti.
-- **🛒 Frequently Bought Together (Bundle Upsells):** Multi-product bundle card with automatic Shopify AJAX Cart (`/cart/add.js`) integration.
-- **📱 Sticky Quick Buy Bar:** Floating bar (top/bottom) with product thumbnail, price, title, and instant checkout button.
-- **💬 Floating Support & WhatsApp Widget:** Direct customer service trigger in the bottom corner.
-- **🔔 Social Proof & Sales Toast Notifications:** Verified order activity popups for building store trust.
-- **🎯 100% Vector SVG Icons:** No cheap emojis. Crisp, vector SVG icons handcrafted for every component.
-- **🖥️ Embedded Polaris Admin Dashboard:** Built-in Express web server with Shopify Polaris UI embedded directly inside Shopify Admin (`/admin/apps/vision-ui`).
-- **🌐 Full Localization:** Native multi-language translation support (Turkish & English default schemas).
+- ** Shopify Theme Customizer Integration (Right Inspector Panel):** Full support for Shopify's right-hand settings inspector sidebar. Configure primary accent colors, border radii, sticky bars, and exit intent popups directly inside Shopify's Theme Editor.
+- ** Exit-Intent Discount Popup Engine:** Detects when desktop buyers move their cursor toward the viewport top edge or when mobile buyers scroll fast, presenting a high-converting coupon modal with countdown timers, single-click copy, and celebratory confetti.
+- ** Frequently Bought Together (Bundle Upsells):** Multi-product bundle card with automatic Shopify AJAX Cart (`/cart/add.js`) integration.
+- ** Sticky Quick Buy Bar:** Floating bar (top/bottom) with product thumbnail, price, title, and instant checkout button.
+- ** Floating Support & WhatsApp Widget:** Direct customer service trigger in the bottom corner.
+- ** Social Proof & Sales Toast Notifications:** Verified order activity popups for building store trust.
+- ** 100% Vector SVG Icons:** No cheap emojis. Crisp, vector SVG icons handcrafted for every component.
+- ** Embedded Polaris Admin Dashboard:** Built-in Express web server with Shopify Polaris UI embedded directly inside Shopify Admin (`/admin/apps/vision-ui`).
+- ** Full Localization:** Native multi-language translation support (Turkish & English default schemas).
 
 ---
 
-## 🛠️ Included Components & Modules
+## Included Components & Modules
 
 ### 1. Global App Embed Suite (`vision_app_embed.liquid`)
 - **Right Panel Settings:** Global brand color overrides, border radius presets, custom CSS injection.
@@ -61,7 +61,7 @@ Vision UI is a beautifully engineered **Shopify Theme App Extension** designed t
 
 ---
 
-## 💻 Tech Stack & Architecture
+## Tech Stack & Architecture
 
 - **Extension Framework:** Shopify Theme App Extensions (Liquid, JSON Schema 2.0).
 - **Styling System:** Modular CSS3 Design Tokens, Glassmorphism, CSS Grid, Flexbox (`vision-ui.css`).
@@ -70,7 +70,7 @@ Vision UI is a beautifully engineered **Shopify Theme App Extension** designed t
 
 ---
 
-## 🚀 Installation & Deployment
+## Installation & Deployment
 
 1. **Clone the repository:**
    ```bash
@@ -95,6 +95,6 @@ Vision UI is a beautifully engineered **Shopify Theme App Extension** designed t
 
 ---
 
-## 📄 License & Attribution
+## License & Attribution
 
 Designed and developed with precision by [Shaz Vision](https://shazvision.com).
