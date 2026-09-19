@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="README.md"><b>English</b></a> | <a href="README.tr.md"><b>Türkçe</b></a>
+</p>
+
 <div align="center">
   <h1>Vision Product UI Library v2.0</h1>
   <p><strong>A high-converting, ultra-premium Shopify Theme App Extension & Embedded Admin Dashboard suite.</strong></p>
