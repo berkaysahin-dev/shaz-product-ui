@@ -2,3 +2,23 @@ node_modules/
 .env
 .shopify/
 *.log
+
+# --- Security Hardening Auto-Rules ---
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+.dart_tool/
+node_modules/
+.wwebjs_auth/
+.wwebjs_cache/
+whatsapp-session/
+data/*.db
+data/backups/*.db
+prisma/*.db
+prisma/prisma/*.db
