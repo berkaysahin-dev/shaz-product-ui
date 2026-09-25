@@ -3,7 +3,7 @@
 </p>
 
 <div align="center">
-  <h1>Vision Product UI Library v2.0</h1>
+  <h1>Shaz Product UI Library v2.0</h1>
   <p><strong>A high-converting, ultra-premium Shopify Theme App Extension & Embedded Admin Dashboard suite.</strong></p>
   <p>
     <img src="https://img.shields.io/badge/Shopify-OS%202.0-95BF47?style=for-the-badge&logo=shopify&logoColor=white" alt="Shopify OS 2.0" />
@@ -78,8 +78,8 @@ Vision UI is a beautifully engineered **Shopify Theme App Extension** designed t
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/berkaysahin-dev/vision-product-ui.git
-   cd vision-product-ui
+   git clone https://github.com/berkaysahin-dev/shaz-product-ui.git
+   cd shaz-product-ui
    ```
 
 2. **Install dependencies:**
@@ -101,4 +101,4 @@ Vision UI is a beautifully engineered **Shopify Theme App Extension** designed t
 
 ## License & Attribution
 
-Designed and developed with precision by [Shaz Vision](https://shazvision.com).
+Designed and developed with precision by [Shaz Agency](https://shazagency.com).
