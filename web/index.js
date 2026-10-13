@@ -1,8 +1,35 @@
 const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 8080;
+// Security Headers
+app.use((req, res, next) => {
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
 
-app.get('*', (req, res) => {
+// SEO routes
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.send('User-agent: *\nAllow: /\nSitemap: https://vision-product-ui.shazvision.com/sitemap.xml\n');
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml');
+  res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://vision-product-ui.shazvision.com/</loc>
+    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>`);
+});
+
+app.get('/', (req, res) => {
   res.send(`
     <!DOCTYPE html>
     <html lang="tr">
@@ -345,6 +372,75 @@ app.get('*', (req, res) => {
   `);
 });
 
+// 404 Handler
+app.use((req, res) => {
+  res.status(404).send(`
+    <!DOCTYPE html>
+    <html lang="tr">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>404 - Sayfa Bulunamadı | Vision Product UI</title>
+      <style>
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+          background: #0b0f19;
+          color: #f8fafc;
+          margin: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 100vh;
+          text-align: center;
+          padding: 24px;
+        }
+        .container {
+          max-width: 500px;
+          background: rgba(30, 41, 59, 0.6);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 20px;
+          padding: 48px 32px;
+          backdrop-filter: blur(12px);
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .badge {
+          font-size: 5rem;
+          font-weight: 800;
+          background: linear-gradient(135deg, #6366f1, #a855f7);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          line-height: 1;
+          margin-bottom: 12px;
+        }
+        h1 { font-size: 1.5rem; margin: 0 0 12px; font-weight: 600; }
+        p { color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px; }
+        a {
+          display: inline-block;
+          background: #6366f1;
+          color: #ffffff;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          font-weight: 600;
+          font-size: 0.9rem;
+          transition: background 0.2s ease;
+        }
+        a:hover { background: #4f46e5; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="badge">404</div>
+        <h1>Sayfa Bulunamadı</h1>
+        <p>Aradığınız kontrol paneli sayfası mevcut değil veya taşınmış olabilir.</p>
+        <a href="/">Ana Panele Dön</a>
+      </div>
+    </body>
+    </html>
+  `);
+});
+
 app.listen(PORT, () => {
   console.log(`Vision UI Admin Server listening on port ${PORT}`);
 });
+

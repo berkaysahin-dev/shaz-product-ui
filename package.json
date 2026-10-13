@@ -14,5 +14,8 @@
   },
   "devDependencies": {
     "@shopify/cli": "^3.74.0"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1"
   }
 }
