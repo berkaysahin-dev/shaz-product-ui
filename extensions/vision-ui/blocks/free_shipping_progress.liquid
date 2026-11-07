@@ -66,24 +66,61 @@
 
 <script>
   document.addEventListener("DOMContentLoaded", function() {
-    const threshold = {{ block.settings.threshold }};
-    const cartValue = {{ block.settings.simulated_cart_value }}; // In a real scenario, this would use Shopify's /cart.js API
-    const currency = '{{ block.settings.currency_symbol }}';
-    
+    const threshold = {{ block.settings.threshold | default: 100 | json }};
+    const currency = {{ block.settings.currency_symbol | json }};
+    // Theme editor previews the simulated value; the live storefront uses the real cart.
+    const isDesignMode = {{ request.design_mode | json }};
+    const simulatedValue = {{ block.settings.simulated_cart_value | default: 0 | json }};
+    const initialCartValue = {{ cart.total_price | default: 0 | json }} / 100;
+
     const msgEl = document.getElementById('v-ship-msg-{{ block.id }}');
     const barEl = document.getElementById('v-ship-bar-{{ block.id }}');
-    
-    setTimeout(() => {
+    if (!msgEl || !barEl || !(threshold > 0)) return;
+
+    function render(cartValue) {
+      msgEl.textContent = '';
       if (cartValue >= threshold) {
-        msgEl.innerHTML = '🎉 You unlocked <strong>Free Shipping!</strong>';
+        msgEl.append('🎉 You unlocked ');
+        const strong = document.createElement('strong');
+        strong.textContent = 'Free Shipping!';
+        msgEl.append(strong);
         barEl.style.width = '100%';
         barEl.style.background = 'var(--vision-color-success)';
       } else {
-        const remaining = threshold - cartValue;
-        msgEl.innerHTML = `You're only <strong>${currency}${remaining}</strong> away from Free Shipping.`;
-        barEl.style.width = `${(cartValue / threshold) * 100}%`;
+        const remaining = (threshold - cartValue).toFixed(2).replace(/\.00$/, '');
+        msgEl.append("You're only ");
+        const strong = document.createElement('strong');
+        strong.textContent = currency + remaining;
+        msgEl.append(strong, ' away from Free Shipping.');
+        barEl.style.width = Math.max(0, Math.min(100, (cartValue / threshold) * 100)) + '%';
+        barEl.style.background = '';
       }
+    }
+
+    function refreshFromCart() {
+      fetch(window.Shopify && window.Shopify.routes ? window.Shopify.routes.root + 'cart.js' : '/cart.js', {
+        headers: { Accept: 'application/json' },
+      })
+        .then(function(res) { return res.ok ? res.json() : null; })
+        .then(function(cart) { if (cart) render(cart.total_price / 100); })
+        .catch(function() {});
+    }
+
+    setTimeout(function() {
+      if (isDesignMode) {
+        render(simulatedValue);
+        return;
+      }
+      render(initialCartValue);
+      refreshFromCart();
     }, 500); // Slight delay for animation effect
+
+    // Keep the bar in sync when themes/apps announce cart changes.
+    if (!isDesignMode) {
+      ['cart:updated', 'cart:refresh', 'cart:change'].forEach(function(evt) {
+        document.addEventListener(evt, refreshFromCart);
+      });
+    }
   });
 </script>
 

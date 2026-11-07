@@ -3,7 +3,12 @@ const app = express();
 const PORT = process.env.PORT || 8080;
 // Security Headers
 app.use((req, res, next) => {
-  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  // Embedded Shopify apps are rendered inside the Shopify admin iframe, so
+  // X-Frame-Options: SAMEORIGIN would blank the app. Allow only Shopify admin hosts.
+  res.setHeader(
+    'Content-Security-Policy',
+    "frame-ancestors https://admin.shopify.com https://*.myshopify.com 'self';"
+  );
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');

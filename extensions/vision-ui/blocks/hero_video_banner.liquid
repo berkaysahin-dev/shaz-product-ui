@@ -68,7 +68,7 @@
   <div class="vision-hero-{{ block.id }}">
     {% if block.settings.video_url != blank %}
       <video class="vision-hero-bg" autoplay loop muted playsinline>
-        <source src="{{ block.settings.video_url }}" type="video/mp4">
+        <source src="{{ block.settings.video_url | escape }}" type="video/mp4">
       </video>
     {% elsif block.settings.image != blank %}
       {{ block.settings.image | image_url: width: 2000 | image_tag: class: 'vision-hero-bg' }}
@@ -79,10 +79,10 @@
     <div class="vision-hero-overlay"></div>
     
     <div class="vision-hero-content vision-glass" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
-      <h2 class="vision-hero-title">{{ block.settings.title }}</h2>
-      <p class="vision-hero-subtitle">{{ block.settings.subtitle }}</p>
+      <h2 class="vision-hero-title">{{ block.settings.title | escape }}</h2>
+      <p class="vision-hero-subtitle">{{ block.settings.subtitle | escape | newline_to_br }}</p>
       {% if block.settings.btn_text != blank %}
-        <a href="{{ block.settings.btn_link }}" class="vision-hero-btn">{{ block.settings.btn_text }}</a>
+        <a href="{{ block.settings.btn_link }}" class="vision-hero-btn">{{ block.settings.btn_text | escape }}</a>
       {% endif %}
     </div>
   </div>
