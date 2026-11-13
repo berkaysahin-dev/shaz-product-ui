@@ -1,4 +1,5 @@
 const express = require('express');
+const { startShazBridge } = require('./shaz-bridge.cjs');
 const app = express();
 const PORT = process.env.PORT || 8080;
 // Security Headers
@@ -447,5 +448,7 @@ app.use((req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Vision UI Admin Server listening on port ${PORT}`);
+  // Admin panel heartbeat (inactive unless SHAZ_BRIDGE_KEY is set).
+  startShazBridge({ projectSlug: 'shaz-product-ui', version: process.env.npm_package_version });
 });
 
