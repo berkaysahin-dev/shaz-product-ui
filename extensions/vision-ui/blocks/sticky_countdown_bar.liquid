@@ -64,22 +64,26 @@
     }
     
     function updateTimer() {
-      let remaining = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
-      
+      const remaining = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+
       const h = Math.floor(remaining / 3600);
       const m = Math.floor((remaining % 3600) / 60);
       const s = remaining % 60;
-      
+
       document.getElementById('v-hrs-{{ block.id }}').innerText = h.toString().padStart(2, '0');
       document.getElementById('v-min-{{ block.id }}').innerText = m.toString().padStart(2, '0');
       document.getElementById('v-sec-{{ block.id }}').innerText = s.toString().padStart(2, '0');
-      
-      if (remaining > 0) {
-        requestAnimationFrame(updateTimer);
-      }
+
+      return remaining;
     }
-    
-    updateTimer();
+
+    if (updateTimer() > 0) {
+      const timerInterval = setInterval(function() {
+        if (updateTimer() <= 0) {
+          clearInterval(timerInterval);
+        }
+      }, 1000);
+    }
   });
 </script>
 

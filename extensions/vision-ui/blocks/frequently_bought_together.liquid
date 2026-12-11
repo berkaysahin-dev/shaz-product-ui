@@ -35,15 +35,24 @@
       </div>
     </div>
 
+    {%- liquid
+      assign main_price = product.price | default: 29900
+      assign bundle_item = block.settings.bundle_product_1
+      assign bundle_price = bundle_item.price | default: 14900
+      assign discount_pct = block.settings.discount_percent | default: 15
+      assign original_total = main_price | plus: bundle_price
+      assign discount_multiplier = 100 | minus: discount_pct
+      assign discounted_total = original_total | times: discount_multiplier | divided_by: 100
+    -%}
     <div class="vision-fbt-action-box">
       <div class="vision-fbt-total-box">
         <span class="vision-fbt-total-label">Paket Özel Fiyatı:</span>
         <div>
-          <span class="vision-fbt-total-price">380,80 TL</span>
-          <span class="vision-fbt-original-price">448,00 TL</span>
+          <span class="vision-fbt-total-price">{{ discounted_total | money }}</span>
+          <span class="vision-fbt-original-price">{{ original_total | money }}</span>
         </div>
       </div>
-      <button type="button" class="vision-fbt-add-btn" style="background: {{ block.settings.accent_color | default: '#6366f1' }};" onclick="VisionUI.addBundleToCart('{{ product.selected_or_first_available_variant.id }}', '{{ block.settings.bundle_product_1.selected_or_first_available_variant.id }}', this)">
+      <button type="button" class="vision-fbt-add-btn" style="background: {{ block.settings.accent_color | default: '#6366f1' }};" onclick="VisionUI.addBundleToCart('{{ product.selected_or_first_available_variant.id }}', '{{ bundle_item.selected_or_first_available_variant.id }}', this)">
         <svg class="vision-inline-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
         <span>Paketi Sepete Ekle</span>
       </button>

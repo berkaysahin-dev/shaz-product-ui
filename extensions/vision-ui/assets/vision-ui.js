@@ -7,9 +7,12 @@ window.VisionUI = window.VisionUI || (function() {
   'use strict';
 
   const STORAGE_KEY_EXIT = 'vision_exit_intent_dismissed';
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Confetti particle generator
   function fireConfetti() {
+    if (prefersReducedMotion()) return;
     const container = document.createElement('div');
     container.style.position = 'fixed';
     container.style.top = '0';
@@ -82,6 +85,7 @@ window.VisionUI = window.VisionUI || (function() {
 
   // Interactive 3D Card Tilt Engine
   function init3DTilt() {
+    if (prefersReducedMotion()) return;
     document.querySelectorAll('.vision-3d-card').forEach(card => {
       card.addEventListener('mousemove', function(e) {
         const rect = card.getBoundingClientRect();
@@ -124,6 +128,18 @@ window.VisionUI = window.VisionUI || (function() {
         fireConfetti();
         startTimer(id);
       }
+
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          window.VisionUI.closeExitModal(id);
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          window.VisionUI.closeExitModal(id);
+        }
+      });
 
       document.addEventListener('mouseleave', function(e) {
         if (e.clientY <= 5) triggerModal();
@@ -179,9 +195,10 @@ window.VisionUI = window.VisionUI || (function() {
         items.push({ id: parseInt(v2, 10), quantity: 1 });
       }
 
+      const origLabel = btn ? btn.innerText : '';
       if (btn) {
         btn.disabled = true;
-        btn.innerText = 'Eklendi...';
+        btn.innerText = 'Ekleniyor...';
       }
 
       fetch('/cart/add.js', {
@@ -189,7 +206,10 @@ window.VisionUI = window.VisionUI || (function() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ items: items })
       })
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error('Cart request failed: ' + res.status);
+        return res.json();
+      })
       .then(() => {
         fireConfetti();
         showToast('Ürün Paketi Sepetinize Başarıyla Eklendi!');
@@ -197,7 +217,7 @@ window.VisionUI = window.VisionUI || (function() {
           btn.disabled = false;
           btn.innerText = '✓ Sepete Eklendi!';
           setTimeout(() => {
-            btn.innerText = 'Paketi Sepete Ekle';
+            btn.innerText = origLabel || 'Paketi Sepete Ekle';
           }, 3000);
         }
         document.dispatchEvent(new CustomEvent('cart:updated'));
@@ -205,7 +225,53 @@ window.VisionUI = window.VisionUI || (function() {
       .catch(err => {
         console.error('VisionUI Cart Error:', err);
         showToast('Sepete eklenirken bir sorun oluştu.');
-        if (btn) btn.disabled = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = origLabel || 'Paketi Sepete Ekle';
+        }
+      });
+    },
+
+    addToCart: function(variantId, quantity, btn) {
+      if (!variantId) {
+        showToast('Lütfen ürün varyantını seçin.');
+        return;
+      }
+
+      const qty = Math.max(1, parseInt(quantity, 10) || 1);
+      const origLabel = btn ? btn.innerText : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Ekleniyor...';
+      }
+
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: [{ id: parseInt(variantId, 10), quantity: qty }] })
+      })
+      .then(res => {
+        if (!res.ok) throw new Error('Cart request failed: ' + res.status);
+        return res.json();
+      })
+      .then(() => {
+        showToast('Ürün sepetinize eklendi!');
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = '✓ Eklendi';
+          setTimeout(() => {
+            btn.innerText = origLabel || 'Sepete Ekle';
+          }, 2500);
+        }
+        document.dispatchEvent(new CustomEvent('cart:updated'));
+      })
+      .catch(err => {
+        console.error('VisionUI Cart Error:', err);
+        showToast('Sepete eklenirken bir sorun oluştu.');
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = origLabel || 'Sepete Ekle';
+        }
       });
     }
   };
