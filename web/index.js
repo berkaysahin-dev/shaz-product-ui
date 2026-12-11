@@ -411,8 +411,43 @@ app.get('/', (req, res) => {
               </div>
               <p class="vision-module-desc">Erişilebilir akordeon yapısıyla müşteri sorularını anında yanıtlayan SSS bloğu.</p>
             </div>
+
+            <div class="vision-module-item">
+              <div class="vision-module-head">
+                <div class="vision-module-name">
+                  <span class="vision-active-dot"></span>
+                  <span>Bento Kampanya Kartları</span>
+                </div>
+              </div>
+              <p class="vision-module-desc">3D tilt efektli, rozetli ve butonlu modern bento avantaj kartları.</p>
+            </div>
           </div>
         </div>
+
+        <!-- Live Block Directory -->
+        <div class="vision-features-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <h2 class="vision-section-title" style="margin:0;">
+              <span>Tüm Vitrin Blokları (${blockCount})</span>
+            </h2>
+            <input id="vision-block-search" type="search" placeholder="Blok ara..." style="padding:8px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;min-width:210px;outline:none;" />
+          </div>
+          <div id="vision-block-directory" style="display:flex;flex-wrap:wrap;gap:8px;">
+            ${blocks.map((b) => `<span class="vision-dir-pill" data-name="${b.name.toLowerCase()} ${b.id}" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12.5px;font-weight:600;color:#334155;"><span class="vision-active-dot" style="width:6px;height:6px;"></span>${b.name}</span>`).join('')}
+          </div>
+        </div>
+        <script>
+          (function() {
+            var input = document.getElementById('vision-block-search');
+            if (!input) return;
+            input.addEventListener('input', function() {
+              var q = input.value.trim().toLowerCase();
+              document.querySelectorAll('.vision-dir-pill').forEach(function(el) {
+                el.style.display = (!q || el.dataset.name.indexOf(q) !== -1) ? 'inline-flex' : 'none';
+              });
+            });
+          })();
+        </script>
 
         <!-- Footer bar -->
         <div class="vision-footer-bar">

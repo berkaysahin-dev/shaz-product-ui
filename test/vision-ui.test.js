@@ -10,7 +10,7 @@ const LOCALES_DIR = path.join(ROOT, 'extensions', 'vision-ui', 'locales');
 
 test('all liquid blocks have valid schema JSON', () => {
   const files = fs.readdirSync(BLOCKS_DIR).filter((f) => f.endsWith('.liquid'));
-  assert.ok(files.length >= 20, `Expected at least 20 blocks, found ${files.length}`);
+  assert.ok(files.length >= 21, `Expected at least 21 blocks, found ${files.length}`);
 
   for (const file of files) {
     const content = fs.readFileSync(path.join(BLOCKS_DIR, file), 'utf8');
@@ -57,6 +57,7 @@ test('express admin server endpoints and security headers', async () => {
     const blocksData = await blocksRes.json();
     assert.equal(blocksData.count, health.blockCount);
     assert.ok(blocksData.blocks.some((b) => b.id === 'faq_accordion'));
+    assert.ok(blocksData.blocks.some((b) => b.id === 'announcement_cards'));
 
     const homeRes = await fetch(`${baseUrl}/`);
     assert.equal(homeRes.status, 200);

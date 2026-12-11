@@ -632,3 +632,91 @@ div[class*="shopify-app-block"],
     transition: none !important;
   }
 }
+
+/* Accessible focus ring */
+.vision-block :is(button, a, input, select):focus-visible {
+  outline: 2px solid var(--vision-color-primary);
+  outline-offset: 2px;
+}
+
+/* Bento Kampanya Kartları */
+.vision-bento-head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.vision-bento-heading {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--vision-color-text);
+}
+.vision-bento-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--vision-color-text-muted);
+}
+.vision-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.vision-bento-card {
+  border-radius: var(--vision-bento-radius, 18px);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vision-bento-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.vision-bento-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--vision-bento-accent, #6366f1) 12%, transparent);
+  color: var(--vision-bento-accent, #6366f1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vision-bento-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vision-bento-accent, #6366f1) 10%, transparent);
+  color: var(--vision-bento-accent, #6366f1);
+}
+.vision-bento-title {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--vision-color-text);
+}
+.vision-bento-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--vision-color-text-muted);
+  flex: 1;
+}
+.vision-bento-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vision-bento-accent, #6366f1);
+  text-decoration: none;
+}
+.vision-bento-cta:hover {
+  text-decoration: underline;
+}

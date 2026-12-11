@@ -1,0 +1,58 @@
+{{ 'vision-ui.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'vision-ui.js' | asset_url }}" defer="defer"></script>
+
+<div class="vision-block" {{ block.shopify_attributes }}>
+  <div class="vision-bento-section" style="margin-bottom: {{ block.settings.margin_bottom | default: 28 }}px;">
+    {% if block.settings.heading != blank %}
+      <div class="vision-bento-head">
+        <h2 class="vision-bento-heading">{{ block.settings.heading }}</h2>
+        {% if block.settings.subheading != blank %}
+          <p class="vision-bento-sub">{{ block.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="vision-bento-grid" style="--vision-bento-accent: {{ block.settings.accent_color | default: '#6366f1' }}; --vision-bento-radius: {{ block.settings.border_radius | default: 18 }}px;">
+      {% for i in (1..3) %}
+        {% assign badge_key = 'card_' | append: i | append: '_badge' %}
+        {% assign title_key = 'card_' | append: i | append: '_title' %}
+        {% assign desc_key = 'card_' | append: i | append: '_desc' %}
+        {% assign link_key = 'card_' | append: i | append: '_link' %}
+        {% assign cta_key = 'card_' | append: i | append: '_cta' %}
+        {% assign card_title = block.settings[title_key] %}
+        {% if card_title != blank %}
+          <article class="vision-bento-card vision-glass vision-3d-card">
+            <div class="vision-bento-top">
+              <span class="vision-bento-icon-wrap">
+                {% if i == 1 %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                {% elsif i == 2 %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                {% else %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                {% endif %}
+              </span>
+              {% if block.settings[badge_key] != blank %}
+                <span class="vision-bento-badge">{{ block.settings[badge_key] }}</span>
+              {% endif %}
+            </div>
+            <h3 class="vision-bento-title">{{ card_title }}</h3>
+            {% if block.settings[desc_key] != blank %}
+              <p class="vision-bento-desc">{{ block.settings[desc_key] }}</p>
+            {% endif %}
+            {% if block.settings[link_key] != blank and block.settings[cta_key] != blank %}
+              <a href="{{ block.settings[link_key] }}" class="vision-bento-cta">
+                <span>{{ block.settings[cta_key] }}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            {% endif %}
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{"name":"Bento Kampanya Kartları","target":"section","stylesheet":"vision-ui.css","javascript":"vision-ui.js","settings":[{"type":"text","id":"heading","label":"Bölüm Başlığı","default":"Neden Bizi Tercih Etmelisiniz?"},{"type":"text","id":"subheading","label":"Alt Başlık","default":"Öne çıkan avantajlar ve dönemsel fırsatlar"},{"type":"color","id":"accent_color","label":"Vurgu Rengi","default":"#6366f1"},{"type":"range","id":"border_radius","min":10,"max":28,"step":2,"unit":"px","label":"Kart Yuvarlatması","default":18},{"type":"range","id":"margin_bottom","min":0,"max":48,"step":4,"unit":"px","label":"Alt Boşluk","default":28},{"type":"header","content":"Kart 1"},{"type":"text","id":"card_1_badge","label":"Rozet","default":"Hızlı"},{"type":"text","id":"card_1_title","label":"Başlık","default":"Aynı Gün Kargo"},{"type":"textarea","id":"card_1_desc","label":"Açıklama","default":"Saat 15:00'e kadar verilen tüm siparişler aynı gün kargoya teslim edilir."},{"type":"text","id":"card_1_cta","label":"Buton Metni","default":"Detayları Gör"},{"type":"url","id":"card_1_link","label":"Bağlantı"},{"type":"header","content":"Kart 2"},{"type":"text","id":"card_2_badge","label":"Rozet","default":"Güvenli"},{"type":"text","id":"card_2_title","label":"Başlık","default":"256-Bit SSL Koruma"},{"type":"textarea","id":"card_2_desc","label":"Açıklama","default":"Tüm ödemeleriniz uluslararası güvenlik standartlarıyla korunur."},{"type":"text","id":"card_2_cta","label":"Buton Metni","default":"İncele"},{"type":"url","id":"card_2_link","label":"Bağlantı"},{"type":"header","content":"Kart 3"},{"type":"text","id":"card_3_badge","label":"Rozet","default":"Premium"},{"type":"text","id":"card_3_title","label":"Başlık","default":"14 Gün Koşulsuz İade"},{"type":"textarea","id":"card_3_desc","label":"Açıklama","default":"Memnun kalmadığınız ürünleri ücretsiz kargo ile kolayca iade edebilirsiniz."},{"type":"text","id":"card_3_cta","label":"Buton Metni","default":"Koşullar"},{"type":"url","id":"card_3_link","label":"Bağlantı"}]}
+{% endschema %}

@@ -17,7 +17,7 @@
 
 ## Vision UI Nedir?
 
-Vision UI, Shopify Online Store 2.0 temalarında dönüşüm oranlarını zirveye taşımak için özel olarak tasarlanmış harika bir **Shopify Tema Uygulama Eklentisidir (Theme App Extension)**. Mağaza sahiplerinin kod yazmasına veya mağazayı yavaşlatan ağır üçüncü taraf sayfa oluşturucularını kurmasına gerek kalmadan; 20 adet yüksek dönüşümlü etkileşimli vitrin bileşeni, çıkış niyetli indirim açılır pencereleri (exit-intent popups), yapışkan satın alma çubukları, paket çapraz satışları ve sosyal kanıt bildirimleri ekler.
+Vision UI, Shopify Online Store 2.0 temalarında dönüşüm oranlarını zirveye taşımak için özel olarak tasarlanmış harika bir **Shopify Tema Uygulama Eklentisidir (Theme App Extension)**. Mağaza sahiplerinin kod yazmasına veya mağazayı yavaşlatan ağır üçüncü taraf sayfa oluşturucularını kurmasına gerek kalmadan; 21 adet yüksek dönüşümlü etkileşimli vitrin bileşeni, çıkış niyetli indirim açılır pencereleri (exit-intent popups), yapışkan satın alma çubukları, paket çapraz satışları ve sosyal kanıt bildirimleri ekler.
 
 ---
 
@@ -63,6 +63,7 @@ Vision UI, Shopify Online Store 2.0 temalarında dönüşüm oranlarını zirvey
 17. **Kaydırma Animatörü:** Kaydırmayla tetiklenen öğe giriş animatörü.
 18. **Premium Alt Bilgi:** Şık footer tasarım bloğu.
 19. **Sıkça Sorulan Sorular (SSS):** Erişilebilir akordeon yapısına sahip özelleştirilebilir soru-cevap bloğu.
+20. **Bento Kampanya Kartları:** 3D tilt efektli, rozetli ve butonlu modern bento avantaj kartları.
 
 ---
 
