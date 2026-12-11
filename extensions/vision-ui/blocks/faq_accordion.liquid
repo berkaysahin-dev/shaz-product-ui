@@ -1,0 +1,79 @@
+{{ 'vision-ui.css' | asset_url | stylesheet_tag }}
+
+<div class="vision-block" {{ block.shopify_attributes }}>
+  <div
+    class="vision-faq-box"
+    id="vision-faq-{{ block.id }}"
+    style="--vision-faq-accent: {{ block.settings.accent_color | default: '#6366f1' }}; background: {{ block.settings.bg_color | default: '#ffffff' }}; border-radius: {{ block.settings.border_radius | default: 16 }}px; margin-bottom: {{ block.settings.margin_bottom | default: 24 }}px;"
+  >
+    {% if block.settings.title != blank %}
+      <div class="vision-faq-header">
+        <svg class="vision-inline-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="{{ block.settings.accent_color | default: '#6366f1' }}" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <h3 class="vision-faq-title">{{ block.settings.title }}</h3>
+      </div>
+    {% endif %}
+
+    <div class="vision-faq-list">
+      {% for i in (1..5) %}
+        {% assign q_key = 'q_' | append: i %}
+        {% assign a_key = 'a_' | append: i %}
+        {% assign question = block.settings[q_key] %}
+        {% assign answer = block.settings[a_key] %}
+        {% if question != blank and answer != blank %}
+          {% assign is_first_open = false %}
+          {% if i == 1 and block.settings.open_first %}
+            {% assign is_first_open = true %}
+          {% endif %}
+          <div class="vision-faq-item{% if is_first_open %} is-open{% endif %}">
+            <button
+              type="button"
+              class="vision-faq-trigger"
+              aria-expanded="{% if is_first_open %}true{% else %}false{% endif %}"
+              aria-controls="vision-faq-panel-{{ block.id }}-{{ i }}"
+            >
+              <span>{{ question }}</span>
+              <svg class="vision-faq-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="vision-faq-panel" id="vision-faq-panel-{{ block.id }}-{{ i }}">
+              {{ answer }}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const root = document.getElementById('vision-faq-{{ block.id }}');
+    if (!root) return;
+    const allowMultiple = {{ block.settings.allow_multiple | default: false | json }};
+    const items = root.querySelectorAll('.vision-faq-item');
+
+    items.forEach(function(item) {
+      const btn = item.querySelector('.vision-faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', function() {
+        const willOpen = !item.classList.contains('is-open');
+        if (!allowMultiple && willOpen) {
+          items.forEach(function(other) {
+            other.classList.remove('is-open');
+            const otherBtn = other.querySelector('.vision-faq-trigger');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          });
+        }
+        item.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{"name":"Sıkça Sorulan Sorular","target":"section","stylesheet":"vision-ui.css","settings":[{"type":"text","id":"title","label":"Başlık","default":"Sıkça Sorulan Sorular"},{"type":"checkbox","id":"open_first","label":"İlk Soruyu Açık Başlat","default":true},{"type":"checkbox","id":"allow_multiple","label":"Birden Fazla Açık Soru","default":false},{"type":"text","id":"q_1","label":"Soru 1","default":"Kargom ne zaman teslim edilir?"},{"type":"textarea","id":"a_1","label":"Cevap 1","default":"Siparişleriniz 24 saat içinde kargoya verilir ve ortalama 1-3 iş günü içinde teslim edilir."},{"type":"text","id":"q_2","label":"Soru 2","default":"İade ve değişim koşulları nelerdir?"},{"type":"textarea","id":"a_2","label":"Cevap 2","default":"Kullanılmamış ürünlerde teslimattan itibaren 14 gün içinde ücretsiz iade ve değişim hakkınız bulunmaktadır."},{"type":"text","id":"q_3","label":"Soru 3","default":"Hangi ödeme yöntemleri geçerlidir?"},{"type":"textarea","id":"a_3","label":"Cevap 3","default":"Tüm kredi/banka kartları ve güvenli ödeme altyapısı ile taksitli veya tek çekim ödeme yapabilirsiniz."},{"type":"text","id":"q_4","label":"Soru 4"},{"type":"textarea","id":"a_4","label":"Cevap 4"},{"type":"text","id":"q_5","label":"Soru 5"},{"type":"textarea","id":"a_5","label":"Cevap 5"},{"type":"color","id":"accent_color","label":"Vurgu Rengi","default":"#6366f1"},{"type":"color","id":"bg_color","label":"Arka Plan Rengi","default":"#ffffff"},{"type":"range","id":"border_radius","min":8,"max":32,"step":4,"unit":"px","label":"Kenar Yuvarlatması","default":16},{"type":"range","id":"margin_bottom","min":0,"max":48,"step":4,"unit":"px","label":"Alt Boşluk","default":24}]}
+{% endschema %}

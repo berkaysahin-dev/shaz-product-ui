@@ -1,6 +1,34 @@
 const express = require('express');
+const fs = require('fs');
+const path = require('path');
+
 const app = express();
 const PORT = process.env.PORT || 8080;
+const BLOCKS_DIR = path.join(__dirname, '..', 'extensions', 'vision-ui', 'blocks');
+
+function getBlocksMetadata() {
+  if (!fs.existsSync(BLOCKS_DIR)) return [];
+  return fs
+    .readdirSync(BLOCKS_DIR)
+    .filter((f) => f.endsWith('.liquid'))
+    .sort()
+    .map((file) => {
+      const content = fs.readFileSync(path.join(BLOCKS_DIR, file), 'utf8');
+      const match = content.match(/\{%\s*schema\s*%\}([\s\S]*?)\{%\s*endschema\s*%\}/);
+      let name = file.replace('.liquid', '');
+      let target = 'section';
+      if (match) {
+        try {
+          const parsed = JSON.parse(match[1]);
+          if (parsed.name) name = parsed.name;
+          if (parsed.target) target = parsed.target;
+        } catch (_) {
+          // fallback to filename
+        }
+      }
+      return { id: file.replace('.liquid', ''), file, name, target };
+    });
+}
 // Security Headers
 app.use((req, res, next) => {
   // Embedded Shopify apps are rendered inside the Shopify admin iframe, so
@@ -13,6 +41,17 @@ app.use((req, res, next) => {
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   next();
+});
+
+// Health & API routes
+app.get('/health', (req, res) => {
+  const blocks = getBlocksMetadata();
+  res.json({ status: 'ok', version: '2.1.0', blockCount: blocks.length });
+});
+
+app.get('/api/blocks', (req, res) => {
+  const blocks = getBlocksMetadata();
+  res.json({ count: blocks.length, blocks });
 });
 
 // SEO routes
@@ -35,6 +74,8 @@ app.get('/sitemap.xml', (req, res) => {
 });
 
 app.get('/', (req, res) => {
+  const blocks = getBlocksMetadata();
+  const blockCount = blocks.length || 20;
   res.send(`
     <!DOCTYPE html>
     <html lang="tr">
@@ -259,10 +300,10 @@ app.get('/', (req, res) => {
               <h1 class="vision-hero-title">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="#818cf8" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 <span>Vision Product UI Library</span>
-                <span class="vision-pill">v2.0 Active</span>
+                <span class="vision-pill">v2.1 Active</span>
               </h1>
               <p class="vision-hero-desc">
-                Mağazanızın dönüşüm oranlarını artırmak için tasarlanmış 19 ultra-premium vitrin bloğu, sepete kaçış engelleme modalı ve canlı widget suite'i.
+                Mağazanızın dönüşüm oranlarını artırmak için tasarlanmış ${blockCount} ultra-premium vitrin bloğu, sepete kaçış engelleme modalı ve canlı widget suite'i.
               </p>
             </div>
             
@@ -276,7 +317,7 @@ app.get('/', (req, res) => {
         <!-- Quick Stats -->
         <div class="vision-stats-grid">
           <div class="vision-stat-card">
-            <div class="vision-stat-number">19</div>
+            <div class="vision-stat-number">${blockCount}</div>
             <div class="vision-stat-label">Aktif Vitrin Bloğu</div>
           </div>
           <div class="vision-stat-card">
@@ -359,6 +400,16 @@ app.get('/', (req, res) => {
                 </div>
               </div>
               <p class="vision-module-desc">Sosyal kanıt oluşturan doğrulanmış sipariş bildirim kartları.</p>
+            </div>
+
+            <div class="vision-module-item">
+              <div class="vision-module-head">
+                <div class="vision-module-name">
+                  <span class="vision-active-dot"></span>
+                  <span>Sıkça Sorulan Sorular</span>
+                </div>
+              </div>
+              <p class="vision-module-desc">Erişilebilir akordeon yapısıyla müşteri sorularını anında yanıtlayan SSS bloğu.</p>
             </div>
           </div>
         </div>
@@ -445,7 +496,11 @@ app.use((req, res) => {
   `);
 });
 
-app.listen(PORT, () => {
-  console.log(`Vision UI Admin Server listening on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Vision UI Admin Server listening on port ${PORT}`);
+  });
+}
+
+module.exports = app;
 

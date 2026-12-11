@@ -17,7 +17,7 @@
 
 ## What is Vision UI?
 
-Vision UI is a beautifully engineered **Shopify Theme App Extension** designed to skyrocket conversion rates on Shopify Online Store 2.0 themes. It adds 19 high-converting, interactive storefront UI components, exit-intent discount popups, sticky buy bars, bundle cross-sells, and social proof notifications without requiring merchants to write code or install heavy third-party page builders.
+Vision UI is a beautifully engineered **Shopify Theme App Extension** designed to skyrocket conversion rates on Shopify Online Store 2.0 themes. It adds 20 high-converting, interactive storefront UI components, exit-intent discount popups, sticky buy bars, bundle cross-sells, and social proof notifications without requiring merchants to write code or install heavy third-party page builders.
 
 ---
 
@@ -62,6 +62,7 @@ Vision UI is a beautifully engineered **Shopify Theme App Extension** designed t
 16. **Free Shipping Progress Bar:** Dynamic free shipping threshold progress tracker.
 17. **Scroll Animator:** Scroll-triggered element entrance animator.
 18. **Premium Footer:** Sleek footer design block.
+19. **FAQ Accordion:** Accessible collapsible Q&A block with customizable questions and answers.
 
 ---
 

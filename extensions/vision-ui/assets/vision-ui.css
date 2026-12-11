@@ -555,3 +555,80 @@ div[class*="shopify-app-block"],
   .vision-fbt-add-btn { width: 100%; }
   .vision-trust-badge { min-width: 45%; }
 }
+
+/* FAQ Accordion */
+.vision-faq-box {
+  width: 100%;
+  border: 1px solid var(--vision-color-border);
+  padding: 24px;
+  box-sizing: border-box;
+  box-shadow: var(--vision-shadow-sm);
+}
+.vision-faq-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.vision-faq-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--vision-color-text);
+}
+.vision-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vision-faq-item {
+  border: 1px solid var(--vision-color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+.vision-faq-item.is-open {
+  border-color: var(--vision-faq-accent, var(--vision-color-primary));
+}
+.vision-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vision-color-text);
+  cursor: pointer;
+}
+.vision-faq-chevron {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+  color: var(--vision-color-text-muted);
+}
+.vision-faq-item.is-open .vision-faq-chevron {
+  transform: rotate(180deg);
+  color: var(--vision-faq-accent, var(--vision-color-primary));
+}
+.vision-faq-panel {
+  display: none;
+  padding: 0 16px 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--vision-color-text-muted);
+}
+.vision-faq-item.is-open .vision-faq-panel {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vision-3d-card,
+  .vision-btn,
+  .vision-faq-chevron {
+    transition: none !important;
+  }
+}

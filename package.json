@@ -7,7 +7,8 @@
     "deploy": "shopify app deploy",
     "info": "shopify app info",
     "env": "shopify app env",
-    "shopify": "shopify"
+    "shopify": "shopify",
+    "test": "node --test"
   },
   "dependencies": {
     "express": "^4.21.2"
